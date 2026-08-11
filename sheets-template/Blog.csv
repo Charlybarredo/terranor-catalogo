@@ -1,0 +1,4 @@
+id,slug,titulo,tag,imagen,resumen,contenido,fuente_url,fuente_label,como_te_afecta,fecha
+1,primera-nota,Título de la nota,Mercado local,https://url-de-imagen.jpg,"Resumen corto visible en la tarjeta (1-2 oraciones).","Párrafo 1 del contenido completo.
+
+Párrafo 2 del contenido. Podés usar **texto en negrita** así.",https://fuente.com,Nombre de la fuente,"Comentario del asesor explicando cómo afecta al lector.",2024-11-01

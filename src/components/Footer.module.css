@@ -1,0 +1,105 @@
+.footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.7);
+  margin-top: 6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.brand .logo {
+  margin-bottom: 1.25rem;
+}
+
+.logoImg {
+  height: 42px;
+  width: auto;
+  display: block;
+  /* Footer oscuro: logo natural, TERRA claro es visible sobre fondo oscuro */
+  filter: none;
+  opacity: 0.95;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: rgba(255,255,255,0.5);
+}
+
+.colTitle {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 1.25rem;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.links a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  transition: color var(--transition);
+}
+
+.links a:hover { color: white; }
+
+.contactList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contactList li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.contactList svg { flex-shrink: 0; opacity: 0.5; }
+
+.contactList a {
+  color: rgba(255,255,255,0.6);
+  transition: color var(--transition);
+}
+
+.contactList a:hover { color: white; }
+
+.bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.legal { font-size: 0.75rem; }
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .bottom { flex-direction: column; align-items: flex-start; }
+}

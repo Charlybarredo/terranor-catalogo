@@ -1,0 +1,205 @@
+/* ── Ticker ─────────────────────────────────────────────── */
+.ticker {
+  width: 100%;
+  overflow: hidden;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  background: rgba(240, 238, 235, 0.55);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* En navbar transparente (sobre hero) el ticker es más tenue */
+.transparent .ticker {
+  background: rgba(0,0,0,0.22);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.tickerTrack {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.tickerItem strong {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+}
+
+.tickerItem em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-3);
+}
+
+/* En hero oscuro, aclarar el texto del ticker */
+.transparent .tickerItem strong { color: rgba(255,255,255,0.9); }
+.transparent .tickerItem em     { color: rgba(255,255,255,0.55); }
+
+.tickerSep {
+  color: var(--ink-4);
+  margin: 0 0.2rem;
+}
+
+.transparent .tickerSep { color: rgba(255,255,255,0.3); }
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Navbar shell ────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+}
+
+.transparent {
+  background: transparent;
+}
+
+.solid {
+  background: rgba(250, 249, 247, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+/* ── Nav row ─────────────────────────────────────────────── */
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoIcon {
+  height: 50px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  transition: filter var(--transition);
+}
+
+.solid .logoIcon {
+  filter: drop-shadow(0 0 1px rgba(0,0,0,0.12)) drop-shadow(0 1px 2px rgba(0,0,0,0.08));
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  gap: 0.2rem;
+}
+
+.logoName {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  transition: color var(--transition);
+}
+
+.logoSub {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color var(--transition);
+}
+
+.transparent .logoName { color: white; }
+.transparent .logoSub  { color: rgba(255,255,255,0.65); }
+
+/* ── Links ───────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.navLink {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition);
+}
+
+.transparent .navLink { color: rgba(255,255,255,0.88); }
+.transparent .navLink:hover { color: white; background: rgba(255,255,255,0.12); }
+
+.solid .navLink { color: var(--ink-2); }
+.solid .navLink:hover { color: var(--ink); background: var(--surface-2); }
+
+/* ── Burger ──────────────────────────────────────────────── */
+.burger {
+  display: none;
+  margin-left: auto;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+
+.transparent .burger { color: white; }
+.solid .burger { color: var(--ink); }
+.burger:hover { background: rgba(128,128,128,0.12); }
+
+/* ── Mobile menu ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--surface);
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  .navOpen {
+    transform: translateX(0);
+    pointer-events: all;
+  }
+
+  .navLink {
+    font-size: 1.1rem;
+    color: var(--ink) !important;
+    padding: 0.75rem 2rem;
+    width: 100%;
+    text-align: center;
+  }
+}
