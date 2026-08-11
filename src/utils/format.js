@@ -12,5 +12,5 @@ export function formatArea(m2) {
 export const TIPOS = ['Casa', 'Departamento', 'Dúplex', 'Terreno', 'Oficina', 'Local', 'Galpón', 'Cocheras', 'Campo']
 export const OPERACIONES = ['Venta', 'Alquiler']
 
-export const WA_NUMBER = '5435344401900'
+export const WA_NUMBER = '5493534440190'
 export const WA_URL = `https://wa.me/${WA_NUMBER}`

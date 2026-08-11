@@ -34,7 +34,7 @@ export default function Footer() {
           <h4 className={styles.colTitle}>Contacto</h4>
           <ul className={styles.contactList}>
             <li><MapPin size={14} /><span>Bartolomé Mitre 342, Villa María, Córdoba</span></li>
-            <li><Phone size={14} /><a href="https://wa.me/5435344401900" target="_blank" rel="noopener">+54 353 444 0190</a></li>
+            <li><Phone size={14} /><a href="https://wa.me/5493534440190" target="_blank" rel="noopener">+54 353 444 0190</a></li>
             <li><AtSign size={14} /><a href="https://instagram.com/terranor.cb" target="_blank" rel="noopener">@terranor.cb</a></li>
           </ul>
         </div>
